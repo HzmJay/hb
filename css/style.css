@@ -1,0 +1,361 @@
+/* ============================================================
+   A JOURNEY FOR TWO — shared design tokens & components
+   Theme: kraft-paper travel ticket, beige palette
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  /* --- color tokens --- */
+  --bg-paper:      #f3ecdd;   /* warm beige page background */
+  --bg-card:       #ece0c6;   /* deeper sand card background */
+  --bg-card-alt:   #e4d5b0;   /* stamp / accent panel */
+  --ink:           #4a3b2a;   /* deep coffee brown - primary text */
+  --ink-muted:     #8a7960;   /* muted brown - secondary text */
+  --accent:        #b9855a;   /* toffee/caramel accent */
+  --accent-rose:   #a85751;   /* dusty rose-red - romantic pop, stamps/CTA */
+  --accent-rose-dark: #8a3f3a;
+  --line:          #c9b48c;   /* perforation / rule lines */
+  --white-ish:     #fbf7ee;
+
+  /* --- type --- */
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body:    'Quicksand', sans-serif;
+  --font-mono:    'Space Mono', monospace;
+
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* subtle paper texture via layered radial dots */
+body {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(74,59,42,0.05) 1px, transparent 1px);
+  background-size: 18px 18px;
+  min-height: 100vh;
+}
+
+.wrap {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 18px 64px;
+}
+
+a { color: inherit; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+
+h1 { font-size: clamp(2rem, 7vw, 2.8rem); line-height: 1.1; }
+h2 { font-size: clamp(1.4rem, 5vw, 1.8rem); }
+
+p { line-height: 1.6; margin: 0 0 14px; color: var(--ink-muted); }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--accent-rose);
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+/* ============================================================
+   TICKET / BOARDING-PASS COMPONENT
+   ============================================================ */
+.ticket {
+  position: relative;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 30px rgba(74,59,42,0.16), 0 2px 6px rgba(74,59,42,0.08);
+  margin: 22px 0;
+  overflow: visible;
+  border: 1px solid rgba(74,59,42,0.08);
+}
+
+.ticket-body { padding: 26px 24px; }
+
+/* perforated tear line between ticket sections */
+.ticket-perf {
+  position: relative;
+  height: 0;
+  border-top: 2px dashed var(--line);
+  margin: 0 0;
+}
+.ticket-perf::before,
+.ticket-perf::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  width: 24px;
+  height: 24px;
+  background: var(--bg-paper);
+  border-radius: 50%;
+}
+.ticket-perf::before { left: -34px; }
+.ticket-perf::after  { right: -34px; }
+
+.ticket-stub {
+  padding: 18px 24px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+.ticket-stub .code { color: var(--accent-rose); font-weight: 700; }
+
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  border: 2px solid var(--accent-rose);
+  border-radius: 50%;
+  color: var(--accent-rose);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  text-align: center;
+  letter-spacing: 0.05em;
+  transform: rotate(-8deg);
+  flex-shrink: 0;
+  line-height: 1.2;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 14px 26px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  background: var(--accent-rose);
+  color: var(--white-ish);
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  box-shadow: 0 6px 16px rgba(168,87,81,0.35);
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(168,87,81,0.4); }
+.btn:active { transform: translateY(0); }
+.btn:disabled,
+.btn.is-disabled {
+  background: var(--line);
+  color: var(--ink-muted);
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+.btn:disabled:hover, .btn.is-disabled:hover { transform: none; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--accent-rose);
+  border: 2px solid var(--accent-rose);
+  box-shadow: none;
+}
+
+/* ============================================================
+   MEMORY GAME
+   ============================================================ */
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 18px 0 6px;
+}
+@media (min-width: 480px) {
+  .game-board { gap: 12px; }
+}
+
+.card {
+  aspect-ratio: 3 / 4;
+  perspective: 800px;
+  cursor: pointer;
+}
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s cubic-bezier(.4,.2,.2,1);
+  transform-style: preserve-3d;
+}
+.card.flipped .card-inner,
+.card.matched .card-inner { transform: rotateY(180deg); }
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  font-size: clamp(1.4rem, 6vw, 2rem);
+}
+.card-front {
+  background: var(--accent);
+  color: var(--white-ish);
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 7vw, 2.2rem);
+}
+.card-back {
+  background: var(--white-ish);
+  border: 2px solid var(--line);
+  transform: rotateY(180deg);
+}
+.card.matched .card-back {
+  border-color: var(--accent-rose);
+  background: #f8ece9;
+}
+
+.game-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin-top: 10px;
+}
+
+.win-banner {
+  text-align: center;
+  padding: 20px 0 4px;
+  display: none;
+}
+.win-banner.show { display: block; animation: pop-in 0.5s ease; }
+@keyframes pop-in {
+  0% { opacity: 0; transform: scale(0.85); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* ============================================================
+   COUNTDOWN / SPLIT-FLAP DEPARTURE BOARD
+   ============================================================ */
+.flap-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 26px 0;
+}
+.flap {
+  background: var(--ink);
+  border-radius: 8px;
+  padding: 14px 4px;
+  text-align: center;
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,0.25), 0 6px 14px rgba(74,59,42,0.25);
+}
+.flap .num {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 8vw, 2.6rem);
+  color: var(--white-ish);
+  display: block;
+  line-height: 1;
+}
+.flap .lbl {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-top: 6px;
+  display: block;
+}
+
+.lock-note {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
+
+/* ============================================================
+   A4 ITINERARY IMAGE FRAME
+   ============================================================ */
+.a4-frame {
+  background: var(--white-ish);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 8px 20px rgba(74,59,42,0.15);
+  margin: 18px 0;
+}
+.a4-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 1 / 1.4142; /* true A4 ratio */
+  object-fit: cover;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #efe4c9, #e4d5b0);
+}
+.a4-placeholder {
+  width: 100%;
+  aspect-ratio: 1 / 1.4142;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #efe4c9, #e4d5b0);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  padding: 24px;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+/* ============================================================
+   NAV FOOTER
+   ============================================================ */
+.page-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 26px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.center { text-align: center; }
+
+.hearts-divider {
+  text-align: center;
+  color: var(--accent-rose);
+  letter-spacing: 10px;
+  margin: 18px 0;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 400px) {
+  .game-board { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .ticket-body { padding: 20px 16px; }
+}

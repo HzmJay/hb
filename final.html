@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day Three — Happy Birthday</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="center" style="margin-top:18px;">
+    <span class="eyebrow">Final Leg · Arrived</span>
+    <h1>Happy Birthday,<br>My Love 💛</h1>
+  </div>
+
+  <div class="ticket">
+    <div class="ticket-body">
+      <h2>Your Itinerary</h2>
+      <p>You made it — this is the day itself. Drop in the real
+        itinerary image whenever you're ready.</p>
+
+      <div class="a4-frame">
+          <img src="images/day3-itinerary.png" alt="Itinerary for July 3rd">
+        <!--
+        <div class="a4-placeholder">
+          <span style="font-size:1.6rem;">🗒️</span>
+          <span>A4 ITINERARY — DAY ONE<br>drop image at<br><code>images/day1-itinerary.pn</code></span>
+        </div>
+      -->
+      </div>
+      </div>
+
+      <p class="center" style="margin-top:18px; font-family: var(--font-display); font-size:1.2rem; color:var(--accent-rose);">
+        Here's to another year of adventures together. I love you.
+      </p>
+    </div>
+
+    <div class="ticket-perf"></div>
+
+    <div class="ticket-stub">
+      <span>DATE: <span class="code">05 JUL 2026</span></span>
+      <span class="stamp">DAY<br>THREE</span>
+      <span>STATUS: <span class="code">ARRIVED</span></span>
+    </div>
+  </div>
+
+  <div class="page-nav">
+    <a href="countdown.html" class="btn btn-ghost">← Back</a>
+    <span></span>
+  </div>
+
+</div>
+
+<script src="js/main.js"></script>
+<script>
+  requireGameWon("index.html");
+  // Extra safety: if she somehow lands here before 5th July, send her
+  // back to the countdown page instead of showing the surprise early.
+  if (!isUnlockDatePassed()) {
+    window.location.href = "countdown.html";
+  }
+</script>
+</body>
+</html>

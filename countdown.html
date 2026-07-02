@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Final Boarding — July 5th</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="center" style="margin-top:18px;">
+    <span class="eyebrow">Leg 03 of 03 · Final Boarding</span>
+    <h1>The Big Day<br>Is Almost Here</h1>
+  </div>
+
+  <div class="ticket">
+    <div class="ticket-body">
+      <p class="center">Your final gate opens the moment the clock
+        strikes midnight on 5th July. Keep this pass close.</p>
+
+      <div class="flap-row">
+        <div class="flap"><span class="num" id="days">--</span><span class="lbl">Days</span></div>
+        <div class="flap"><span class="num" id="hours">--</span><span class="lbl">Hours</span></div>
+        <div class="flap"><span class="num" id="mins">--</span><span class="lbl">Mins</span></div>
+        <div class="flap"><span class="num" id="secs">--</span><span class="lbl">Secs</span></div>
+      </div>
+
+      <p class="lock-note" id="lockedNote">🔒 Gate closed until 5th July, 12:00 AM</p>
+
+      <div class="win-banner" id="unlockedBanner">
+        <p style="color:var(--accent-rose); font-weight:700; font-family:var(--font-display); font-size:1.4rem; margin-bottom:4px;">
+          🎉 Gate open — happy birthday!
+        </p>
+        <a href="final.html" class="btn is-disabled" id="finalBtn" disabled>
+          Open Your Final Surprise →
+        </a>
+      </div>
+    </div>
+
+    <div class="ticket-perf"></div>
+
+    <div class="ticket-stub">
+      <span>DATE: <span class="code">05 JUL 2026</span></span>
+      <span class="stamp">FINAL<br>GATE</span>
+      <span>STATUS: <span class="code" id="statusText">PENDING</span></span>
+    </div>
+  </div>
+
+  <div class="page-nav">
+    <a href="day2.html" class="btn btn-ghost">← Back</a>
+    <span></span>
+  </div>
+
+</div>
+
+<script src="js/main.js"></script>
+<script>
+  requireGameWon("index.html");
+
+  initCountdown({
+    daysEl: document.getElementById("days"),
+    hoursEl: document.getElementById("hours"),
+    minsEl: document.getElementById("mins"),
+    secsEl: document.getElementById("secs"),
+    lockedNoteEl: document.getElementById("lockedNote"),
+    unlockedEl: document.getElementById("unlockedBanner"),
+    ctaEl: document.getElementById("finalBtn"),
+    onUnlock: function () {
+      document.getElementById("statusText").textContent = "OPEN";
+    },
+  });
+</script>
+</body>
+</html>

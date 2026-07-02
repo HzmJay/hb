@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Journey for Two</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div class="center" style="margin-top:18px;">
+    <span class="eyebrow">Happy Birthday</span>
+    <h1>A Journey<br>Made For You</h1>
+  </div>
+
+  <div class="ticket">
+    <div class="ticket-body">
+      <p style="color:var(--ink); font-size:1.05rem;">
+        Happy birthday, love. Before you get to your gift, you've got to
+        earn your pass — match every pair below to unlock the
+        rest of the trip I planned for us. Three days, Ready?
+      </p>
+
+      <div class="game-meta">
+        <span>PASSENGER: YOU ❤</span>
+        <span>MOVES: <span id="moves">0</span></span>
+      </div>
+
+      <div class="game-board" id="board"></div>
+
+      <div class="win-banner" id="winBanner">
+        <p style="color:var(--accent-rose); font-weight:700; font-family:var(--font-display); font-size:1.4rem; margin-bottom:4px;">
+          All matched! ✈ Boarding pass unlocked.
+        </p>
+        <a href="day1.html" class="btn" id="continueBtn">
+          Continue to Day One →
+        </a>
+      </div>
+    </div>
+
+    <div class="ticket-perf"></div>
+
+    <div class="ticket-stub">
+      <span>ROUTE: <span class="code">BTU TO KCH</span></span>
+      <span class="stamp">WIN<br>TO<br>FLY</span>
+      <span>GATE: <span class="code">03 JUL</span></span>
+    </div>
+  </div>
+
+  <p class="center" style="font-size:0.85rem;">
+    Tip: tap two cards to flip them — find both hearts, both cakes,
+    and every other pair to win.
+  </p>
+
+</div>
+
+<script src="js/main.js"></script>
+<script>
+  const icons = ["💕", "🎂", "🌹", "🎁", "🥂", "🧁"]; // 6 pairs = 12 cards
+
+  initMemoryGame({
+    boardEl: document.getElementById("board"),
+    movesEl: document.getElementById("moves"),
+    winBannerEl: document.getElementById("winBanner"),
+    continueBtn: document.getElementById("continueBtn"),
+    icons: icons,
+  });
+</script>
+</body>
+</html>
